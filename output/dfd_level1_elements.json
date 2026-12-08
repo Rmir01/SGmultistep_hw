@@ -1,0 +1,3440 @@
+{
+  "external_entities": [
+    {
+      "id": "ext-customer",
+      "dfd_type": "external_entity",
+      "label": "ext-customer",
+      "zone": "internet",
+      "trusted": false
+    },
+    {
+      "id": "ext-partner",
+      "dfd_type": "external_entity",
+      "label": "ext-partner",
+      "zone": "internet",
+      "trusted": false
+    },
+    {
+      "id": "ext-employee",
+      "dfd_type": "external_entity",
+      "label": "ext-employee",
+      "zone": "internet",
+      "trusted": false
+    }
+  ],
+  "processes": [
+    {
+      "id": "H01",
+      "dfd_type": "process",
+      "process_number": "1.1",
+      "name": "Serve Storefront",
+      "host_name": "web-shop",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 4,
+      "network_services": [
+        "http:80",
+        "https:443"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H02",
+      "dfd_type": "process",
+      "process_number": "3.4",
+      "name": "Resolve Public DNS",
+      "host_name": "dns",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 2,
+      "network_services": [
+        "dns:53"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H03",
+      "dfd_type": "process",
+      "process_number": "3.2",
+      "name": "Relay Email",
+      "host_name": "mail-gw",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 3,
+      "network_services": [
+        "smtp:25",
+        "https:443"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H04",
+      "dfd_type": "process",
+      "process_number": "3.1",
+      "name": "Terminate VPN Sessions",
+      "host_name": "vpn-gw",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 4,
+      "network_services": [
+        "https:443"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H05",
+      "dfd_type": "process",
+      "process_number": "2.1",
+      "name": "Exchange Partner Files",
+      "host_name": "ftp-partners",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 1,
+      "network_services": [
+        "ftp:21"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H06",
+      "dfd_type": "process",
+      "process_number": "3.3",
+      "name": "Proxy Intranet Apps",
+      "host_name": "reverse-proxy",
+      "zone": "dmz",
+      "trusted": false,
+      "criticality": 2,
+      "network_services": [
+        "http:80"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H07",
+      "dfd_type": "process",
+      "process_number": "10.1",
+      "name": "Operate Reception Endpoint",
+      "host_name": "ws-reception",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 1,
+      "network_services": [
+        "smb:445"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H08",
+      "dfd_type": "process",
+      "process_number": "10.2",
+      "name": "Operate Finance Endpoint",
+      "host_name": "ws-finance",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "rdp:3389"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H09",
+      "dfd_type": "process",
+      "process_number": "10.3",
+      "name": "Operate Engineer Endpoint",
+      "host_name": "ws-engineer",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 1,
+      "network_services": [],
+      "local_services": [
+        "polkit"
+      ]
+    },
+    {
+      "id": "H10",
+      "dfd_type": "process",
+      "process_number": "10.4",
+      "name": "Operate HR Endpoint",
+      "host_name": "ws-hr",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "spooler:445"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H11",
+      "dfd_type": "process",
+      "process_number": "10.5",
+      "name": "Administer Systems (Admin WS)",
+      "host_name": "ws-admin",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 4,
+      "network_services": [
+        "ssh:22"
+      ],
+      "local_services": [
+        "sudo"
+      ]
+    },
+    {
+      "id": "H12",
+      "dfd_type": "process",
+      "process_number": "10.6",
+      "name": "Print Office Documents",
+      "host_name": "printer-floor2",
+      "zone": "corp-lan",
+      "trusted": true,
+      "criticality": 1,
+      "network_services": [
+        "http:80"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H13",
+      "dfd_type": "process",
+      "process_number": "7.1",
+      "name": "Authenticate Directory",
+      "host_name": "dc01",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 5,
+      "network_services": [
+        "ldap:389",
+        "smb:445",
+        "netlogon:445"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H14",
+      "dfd_type": "process",
+      "process_number": "7.2",
+      "name": "Serve Shared Files",
+      "host_name": "fileserver",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "smb:445"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H15",
+      "dfd_type": "process",
+      "process_number": "8.1",
+      "name": "Host Intranet Wiki",
+      "host_name": "wiki",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 2,
+      "network_services": [
+        "http:8090"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H16",
+      "dfd_type": "process",
+      "process_number": "6.1",
+      "name": "Host Git Repositories",
+      "host_name": "gitlab",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 4,
+      "network_services": [
+        "https:443",
+        "ssh:22"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H17",
+      "dfd_type": "process",
+      "process_number": "1.2",
+      "name": "Process Backend Orders",
+      "host_name": "app-server",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 4,
+      "network_services": [
+        "http:8080"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H18",
+      "dfd_type": "process",
+      "process_number": "4.1",
+      "name": "Backup Enterprise Databases",
+      "host_name": "backup",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 4,
+      "network_services": [
+        "ssh:22"
+      ],
+      "local_services": [
+        "kernel"
+      ]
+    },
+    {
+      "id": "H19",
+      "dfd_type": "process",
+      "process_number": "5.1",
+      "name": "Aggregate Audit Logs",
+      "host_name": "log-server",
+      "zone": "server-lan",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "logstash:5044"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H20",
+      "dfd_type": "process",
+      "process_number": "9.1",
+      "name": "Store Customer Data",
+      "host_name": "db-customers",
+      "zone": "db-zone",
+      "trusted": true,
+      "criticality": 5,
+      "network_services": [
+        "mysql:3306"
+      ],
+      "local_services": [
+        "kernel"
+      ]
+    },
+    {
+      "id": "H21",
+      "dfd_type": "process",
+      "process_number": "9.2",
+      "name": "Store Finance Data",
+      "host_name": "db-finance",
+      "zone": "db-zone",
+      "trusted": true,
+      "criticality": 5,
+      "network_services": [
+        "postgres:5432"
+      ],
+      "local_services": [
+        "polkit"
+      ]
+    },
+    {
+      "id": "H22",
+      "dfd_type": "process",
+      "process_number": "9.3",
+      "name": "Store HR Data",
+      "host_name": "db-hr",
+      "zone": "db-zone",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "postgres:5432"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H23",
+      "dfd_type": "process",
+      "process_number": "6.2",
+      "name": "Develop Application Code",
+      "host_name": "dev-ws1",
+      "zone": "dev-lan",
+      "trusted": true,
+      "criticality": 2,
+      "network_services": [
+        "http:8080"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H24",
+      "dfd_type": "process",
+      "process_number": "6.3",
+      "name": "Run Test CMS",
+      "host_name": "test-cms",
+      "zone": "dev-lan",
+      "trusted": true,
+      "criticality": 2,
+      "network_services": [
+        "http:80"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H25",
+      "dfd_type": "process",
+      "process_number": "6.4",
+      "name": "Execute CI Pipelines",
+      "host_name": "ci-runner",
+      "zone": "dev-lan",
+      "trusted": true,
+      "criticality": 3,
+      "network_services": [
+        "ssh:22"
+      ],
+      "local_services": [
+        "sudo"
+      ]
+    },
+    {
+      "id": "H26",
+      "dfd_type": "process",
+      "process_number": "11.1",
+      "name": "Broker Admin SSH Sessions",
+      "host_name": "jump-host",
+      "zone": "mgmt",
+      "trusted": true,
+      "criticality": 4,
+      "network_services": [
+        "ssh:22"
+      ],
+      "local_services": []
+    },
+    {
+      "id": "H27",
+      "dfd_type": "process",
+      "process_number": "5.2",
+      "name": "Visualize Metrics",
+      "host_name": "monitoring",
+      "zone": "mgmt",
+      "trusted": true,
+      "criticality": 2,
+      "network_services": [
+        "http:3000"
+      ],
+      "local_services": []
+    }
+  ],
+  "data_stores": [
+    {
+      "id": "D_H01",
+      "dfd_type": "data_store",
+      "host_id": "H01",
+      "assets": [
+        "catalogue",
+        "orders-cache"
+      ],
+      "zone": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "D_H02",
+      "dfd_type": "data_store",
+      "host_id": "H02",
+      "assets": [
+        "zone-files"
+      ],
+      "zone": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "D_H03",
+      "dfd_type": "data_store",
+      "host_id": "H03",
+      "assets": [
+        "mailboxes"
+      ],
+      "zone": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "D_H04",
+      "dfd_type": "data_store",
+      "host_id": "H04",
+      "assets": [
+        "vpn-credentials"
+      ],
+      "zone": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "D_H05",
+      "dfd_type": "data_store",
+      "host_id": "H05",
+      "assets": [
+        "partner-files"
+      ],
+      "zone": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "D_H07",
+      "dfd_type": "data_store",
+      "host_id": "H07",
+      "assets": [
+        "user-files"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H08",
+      "dfd_type": "data_store",
+      "host_id": "H08",
+      "assets": [
+        "user-files"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H09",
+      "dfd_type": "data_store",
+      "host_id": "H09",
+      "assets": [
+        "user-files"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H10",
+      "dfd_type": "data_store",
+      "host_id": "H10",
+      "assets": [
+        "user-files"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H11",
+      "dfd_type": "data_store",
+      "host_id": "H11",
+      "assets": [
+        "user-files",
+        "domain-admin-credentials-cached"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H12",
+      "dfd_type": "data_store",
+      "host_id": "H12",
+      "assets": [
+        "user-files"
+      ],
+      "zone": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H13",
+      "dfd_type": "data_store",
+      "host_id": "H13",
+      "assets": [
+        "ad-database",
+        "password-hashes"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H14",
+      "dfd_type": "data_store",
+      "host_id": "H14",
+      "assets": [
+        "shared-documents"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H15",
+      "dfd_type": "data_store",
+      "host_id": "H15",
+      "assets": [
+        "internal-docs"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H16",
+      "dfd_type": "data_store",
+      "host_id": "H16",
+      "assets": [
+        "source-code",
+        "deploy-keys"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H17",
+      "dfd_type": "data_store",
+      "host_id": "H17",
+      "assets": [
+        "session-data",
+        "db-credentials"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H18",
+      "dfd_type": "data_store",
+      "host_id": "H18",
+      "assets": [
+        "db-backups"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H19",
+      "dfd_type": "data_store",
+      "host_id": "H19",
+      "assets": [
+        "audit-logs"
+      ],
+      "zone": "server-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H20",
+      "dfd_type": "data_store",
+      "host_id": "H20",
+      "assets": [
+        "customer-pii",
+        "payment-tokens"
+      ],
+      "zone": "db-zone",
+      "trusted": true
+    },
+    {
+      "id": "D_H21",
+      "dfd_type": "data_store",
+      "host_id": "H21",
+      "assets": [
+        "ledger",
+        "payroll"
+      ],
+      "zone": "db-zone",
+      "trusted": true
+    },
+    {
+      "id": "D_H22",
+      "dfd_type": "data_store",
+      "host_id": "H22",
+      "assets": [
+        "hr-records"
+      ],
+      "zone": "db-zone",
+      "trusted": true
+    },
+    {
+      "id": "D_H23",
+      "dfd_type": "data_store",
+      "host_id": "H23",
+      "assets": [
+        "source-checkouts"
+      ],
+      "zone": "dev-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H24",
+      "dfd_type": "data_store",
+      "host_id": "H24",
+      "assets": [
+        "test-data"
+      ],
+      "zone": "dev-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H25",
+      "dfd_type": "data_store",
+      "host_id": "H25",
+      "assets": [
+        "deploy-keys"
+      ],
+      "zone": "dev-lan",
+      "trusted": true
+    },
+    {
+      "id": "D_H26",
+      "dfd_type": "data_store",
+      "host_id": "H26",
+      "assets": [
+        "ssh-keys"
+      ],
+      "zone": "mgmt",
+      "trusted": true
+    },
+    {
+      "id": "D_H27",
+      "dfd_type": "data_store",
+      "host_id": "H27",
+      "assets": [
+        "dashboards"
+      ],
+      "zone": "mgmt",
+      "trusted": true
+    }
+  ],
+  "flows": [
+    {
+      "id": "H01_WRITE_D_H01",
+      "kind": "store_access",
+      "src": "H01",
+      "src_type": "process",
+      "dst": "D_H01",
+      "dst_type": "data_store",
+      "label": "write (catalogue, orders-cache)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H01_READ_H01",
+      "kind": "store_access",
+      "src": "D_H01",
+      "src_type": "data_store",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "read (catalogue, orders-cache)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H02_WRITE_D_H02",
+      "kind": "store_access",
+      "src": "H02",
+      "src_type": "process",
+      "dst": "D_H02",
+      "dst_type": "data_store",
+      "label": "write (zone-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H02_READ_H02",
+      "kind": "store_access",
+      "src": "D_H02",
+      "src_type": "data_store",
+      "dst": "H02",
+      "dst_type": "process",
+      "label": "read (zone-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H03_WRITE_D_H03",
+      "kind": "store_access",
+      "src": "H03",
+      "src_type": "process",
+      "dst": "D_H03",
+      "dst_type": "data_store",
+      "label": "write (mailboxes)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H03_READ_H03",
+      "kind": "store_access",
+      "src": "D_H03",
+      "src_type": "data_store",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "read (mailboxes)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H04_WRITE_D_H04",
+      "kind": "store_access",
+      "src": "H04",
+      "src_type": "process",
+      "dst": "D_H04",
+      "dst_type": "data_store",
+      "label": "write (vpn-credentials)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H04_READ_H04",
+      "kind": "store_access",
+      "src": "D_H04",
+      "src_type": "data_store",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "read (vpn-credentials)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H05_WRITE_D_H05",
+      "kind": "store_access",
+      "src": "H05",
+      "src_type": "process",
+      "dst": "D_H05",
+      "dst_type": "data_store",
+      "label": "write (partner-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H05_READ_H05",
+      "kind": "store_access",
+      "src": "D_H05",
+      "src_type": "data_store",
+      "dst": "H05",
+      "dst_type": "process",
+      "label": "read (partner-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dmz",
+      "dst_zone": "dmz",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H07_WRITE_D_H07",
+      "kind": "store_access",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "D_H07",
+      "dst_type": "data_store",
+      "label": "write (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H07_READ_H07",
+      "kind": "store_access",
+      "src": "D_H07",
+      "src_type": "data_store",
+      "dst": "H07",
+      "dst_type": "process",
+      "label": "read (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H08_WRITE_D_H08",
+      "kind": "store_access",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "D_H08",
+      "dst_type": "data_store",
+      "label": "write (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H08_READ_H08",
+      "kind": "store_access",
+      "src": "D_H08",
+      "src_type": "data_store",
+      "dst": "H08",
+      "dst_type": "process",
+      "label": "read (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H09_WRITE_D_H09",
+      "kind": "store_access",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "D_H09",
+      "dst_type": "data_store",
+      "label": "write (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H09_READ_H09",
+      "kind": "store_access",
+      "src": "D_H09",
+      "src_type": "data_store",
+      "dst": "H09",
+      "dst_type": "process",
+      "label": "read (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H10_WRITE_D_H10",
+      "kind": "store_access",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "D_H10",
+      "dst_type": "data_store",
+      "label": "write (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H10_READ_H10",
+      "kind": "store_access",
+      "src": "D_H10",
+      "src_type": "data_store",
+      "dst": "H10",
+      "dst_type": "process",
+      "label": "read (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H11_WRITE_D_H11",
+      "kind": "store_access",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "D_H11",
+      "dst_type": "data_store",
+      "label": "write (user-files, domain-admin-credentials-cached)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H11_READ_H11",
+      "kind": "store_access",
+      "src": "D_H11",
+      "src_type": "data_store",
+      "dst": "H11",
+      "dst_type": "process",
+      "label": "read (user-files, domain-admin-credentials-cached)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H12_WRITE_D_H12",
+      "kind": "store_access",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "D_H12",
+      "dst_type": "data_store",
+      "label": "write (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H12_READ_H12",
+      "kind": "store_access",
+      "src": "D_H12",
+      "src_type": "data_store",
+      "dst": "H12",
+      "dst_type": "process",
+      "label": "read (user-files)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "corp-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H13_WRITE_D_H13",
+      "kind": "store_access",
+      "src": "H13",
+      "src_type": "process",
+      "dst": "D_H13",
+      "dst_type": "data_store",
+      "label": "write (ad-database, password-hashes)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H13_READ_H13",
+      "kind": "store_access",
+      "src": "D_H13",
+      "src_type": "data_store",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "read (ad-database, password-hashes)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H14_WRITE_D_H14",
+      "kind": "store_access",
+      "src": "H14",
+      "src_type": "process",
+      "dst": "D_H14",
+      "dst_type": "data_store",
+      "label": "write (shared-documents)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H14_READ_H14",
+      "kind": "store_access",
+      "src": "D_H14",
+      "src_type": "data_store",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "read (shared-documents)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H15_WRITE_D_H15",
+      "kind": "store_access",
+      "src": "H15",
+      "src_type": "process",
+      "dst": "D_H15",
+      "dst_type": "data_store",
+      "label": "write (internal-docs)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H15_READ_H15",
+      "kind": "store_access",
+      "src": "D_H15",
+      "src_type": "data_store",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "read (internal-docs)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H16_WRITE_D_H16",
+      "kind": "store_access",
+      "src": "H16",
+      "src_type": "process",
+      "dst": "D_H16",
+      "dst_type": "data_store",
+      "label": "write (source-code, deploy-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H16_READ_H16",
+      "kind": "store_access",
+      "src": "D_H16",
+      "src_type": "data_store",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "read (source-code, deploy-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H17_WRITE_D_H17",
+      "kind": "store_access",
+      "src": "H17",
+      "src_type": "process",
+      "dst": "D_H17",
+      "dst_type": "data_store",
+      "label": "write (session-data, db-credentials)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H17_READ_H17",
+      "kind": "store_access",
+      "src": "D_H17",
+      "src_type": "data_store",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "read (session-data, db-credentials)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H18_WRITE_D_H18",
+      "kind": "store_access",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "D_H18",
+      "dst_type": "data_store",
+      "label": "write (db-backups)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H18_READ_H18",
+      "kind": "store_access",
+      "src": "D_H18",
+      "src_type": "data_store",
+      "dst": "H18",
+      "dst_type": "process",
+      "label": "read (db-backups)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H19_WRITE_D_H19",
+      "kind": "store_access",
+      "src": "H19",
+      "src_type": "process",
+      "dst": "D_H19",
+      "dst_type": "data_store",
+      "label": "write (audit-logs)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H19_READ_H19",
+      "kind": "store_access",
+      "src": "D_H19",
+      "src_type": "data_store",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "read (audit-logs)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H20_WRITE_D_H20",
+      "kind": "store_access",
+      "src": "H20",
+      "src_type": "process",
+      "dst": "D_H20",
+      "dst_type": "data_store",
+      "label": "write (customer-pii, payment-tokens)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H20_READ_H20",
+      "kind": "store_access",
+      "src": "D_H20",
+      "src_type": "data_store",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "read (customer-pii, payment-tokens)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H21_WRITE_D_H21",
+      "kind": "store_access",
+      "src": "H21",
+      "src_type": "process",
+      "dst": "D_H21",
+      "dst_type": "data_store",
+      "label": "write (ledger, payroll)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H21_READ_H21",
+      "kind": "store_access",
+      "src": "D_H21",
+      "src_type": "data_store",
+      "dst": "H21",
+      "dst_type": "process",
+      "label": "read (ledger, payroll)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H22_WRITE_D_H22",
+      "kind": "store_access",
+      "src": "H22",
+      "src_type": "process",
+      "dst": "D_H22",
+      "dst_type": "data_store",
+      "label": "write (hr-records)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H22_READ_H22",
+      "kind": "store_access",
+      "src": "D_H22",
+      "src_type": "data_store",
+      "dst": "H22",
+      "dst_type": "process",
+      "label": "read (hr-records)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "db-zone",
+      "dst_zone": "db-zone",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H23_WRITE_D_H23",
+      "kind": "store_access",
+      "src": "H23",
+      "src_type": "process",
+      "dst": "D_H23",
+      "dst_type": "data_store",
+      "label": "write (source-checkouts)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H23_READ_H23",
+      "kind": "store_access",
+      "src": "D_H23",
+      "src_type": "data_store",
+      "dst": "H23",
+      "dst_type": "process",
+      "label": "read (source-checkouts)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H24_WRITE_D_H24",
+      "kind": "store_access",
+      "src": "H24",
+      "src_type": "process",
+      "dst": "D_H24",
+      "dst_type": "data_store",
+      "label": "write (test-data)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H24_READ_H24",
+      "kind": "store_access",
+      "src": "D_H24",
+      "src_type": "data_store",
+      "dst": "H24",
+      "dst_type": "process",
+      "label": "read (test-data)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H25_WRITE_D_H25",
+      "kind": "store_access",
+      "src": "H25",
+      "src_type": "process",
+      "dst": "D_H25",
+      "dst_type": "data_store",
+      "label": "write (deploy-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H25_READ_H25",
+      "kind": "store_access",
+      "src": "D_H25",
+      "src_type": "data_store",
+      "dst": "H25",
+      "dst_type": "process",
+      "label": "read (deploy-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "dev-lan",
+      "dst_zone": "dev-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H26_WRITE_D_H26",
+      "kind": "store_access",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "D_H26",
+      "dst_type": "data_store",
+      "label": "write (ssh-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "mgmt",
+      "dst_zone": "mgmt",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H26_READ_H26",
+      "kind": "store_access",
+      "src": "D_H26",
+      "src_type": "data_store",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "read (ssh-keys)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "mgmt",
+      "dst_zone": "mgmt",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "H27_WRITE_D_H27",
+      "kind": "store_access",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "D_H27",
+      "dst_type": "data_store",
+      "label": "write (dashboards)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "mgmt",
+      "dst_zone": "mgmt",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "D_H27_READ_H27",
+      "kind": "store_access",
+      "src": "D_H27",
+      "src_type": "data_store",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "read (dashboards)",
+      "protocol": "LOCAL_IO",
+      "src_zone": "mgmt",
+      "dst_zone": "mgmt",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F1",
+      "kind": "data_flow",
+      "src": "ext-customer",
+      "src_type": "external_entity",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "[F1] orders (HTTPS)",
+      "data": "orders",
+      "protocol": "HTTPS",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F2",
+      "kind": "data_flow",
+      "src": "H01",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "[F2] order-requests (HTTP)",
+      "data": "order-requests",
+      "protocol": "HTTP",
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "F3",
+      "kind": "data_flow",
+      "src": "H17",
+      "src_type": "process",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "[F3] customer-records (MySQL)",
+      "data": "customer-records",
+      "protocol": "MySQL",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F4",
+      "kind": "data_flow",
+      "src": "H17",
+      "src_type": "process",
+      "dst": "H21",
+      "dst_type": "process",
+      "label": "[F4] invoices (PostgreSQL)",
+      "data": "invoices",
+      "protocol": "PostgreSQL",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F5",
+      "kind": "data_flow",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "[F5] db-backup (SSH)",
+      "data": "db-backup",
+      "protocol": "SSH",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F6",
+      "kind": "data_flow",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "H21",
+      "dst_type": "process",
+      "label": "[F6] db-backup (SSH)",
+      "data": "db-backup",
+      "protocol": "SSH",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F7",
+      "kind": "data_flow",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "H22",
+      "dst_type": "process",
+      "label": "[F7] db-backup (SSH)",
+      "data": "db-backup",
+      "protocol": "SSH",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F8",
+      "kind": "data_flow",
+      "src": "ext-partner",
+      "src_type": "external_entity",
+      "dst": "H05",
+      "dst_type": "process",
+      "label": "[F8] partner-files (FTP)",
+      "data": "partner-files",
+      "protocol": "FTP",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F9",
+      "kind": "data_flow",
+      "src": "ext-employee",
+      "src_type": "external_entity",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "[F9] vpn-session (HTTPS)",
+      "data": "vpn-session",
+      "protocol": "HTTPS",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "F10",
+      "kind": "data_flow",
+      "src": "H19",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "[F10] metrics (HTTP)",
+      "data": "metrics",
+      "protocol": "HTTP",
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H01_H20",
+      "kind": "firewall_service_flow",
+      "src": "H01",
+      "src_type": "process",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "mysql:3306",
+      "protocol": "TCP",
+      "ports": [
+        3306
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H03_H13",
+      "kind": "firewall_service_flow",
+      "src": "H03",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H04_H07",
+      "kind": "firewall_service_flow",
+      "src": "H04",
+      "src_type": "process",
+      "dst": "H07",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H04_H08",
+      "kind": "firewall_service_flow",
+      "src": "H04",
+      "src_type": "process",
+      "dst": "H08",
+      "dst_type": "process",
+      "label": "rdp:3389",
+      "protocol": "TCP",
+      "ports": [
+        3389
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H04_H10",
+      "kind": "firewall_service_flow",
+      "src": "H04",
+      "src_type": "process",
+      "dst": "H10",
+      "dst_type": "process",
+      "label": "spooler:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H04_H11",
+      "kind": "firewall_service_flow",
+      "src": "H04",
+      "src_type": "process",
+      "dst": "H11",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H06_H15",
+      "kind": "firewall_service_flow",
+      "src": "H06",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H07_H01",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H07_H03",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H07_H04",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H07_H06",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H07_H13",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H07_H14",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H07_H15",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H07_H16",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H07_H17",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H07_H26",
+      "kind": "firewall_service_flow",
+      "src": "H07",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H01",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H08_H03",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H08_H04",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H08_H06",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H08_H13",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H14",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H15",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H16",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H17",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H08_H26",
+      "kind": "firewall_service_flow",
+      "src": "H08",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H01",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H09_H03",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H09_H04",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H09_H06",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H09_H13",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H14",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H15",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H16",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H17",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H09_H26",
+      "kind": "firewall_service_flow",
+      "src": "H09",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H01",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H10_H03",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H10_H04",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H10_H06",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H10_H13",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H14",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H15",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H16",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H17",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H10_H26",
+      "kind": "firewall_service_flow",
+      "src": "H10",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H01",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H11_H03",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H11_H04",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H11_H06",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H11_H13",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H14",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H15",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H16",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H17",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H11_H26",
+      "kind": "firewall_service_flow",
+      "src": "H11",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H01",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80, https:443",
+      "protocol": "TCP",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H12_H03",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H03",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H12_H04",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H04",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H12_H06",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H12_H13",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H13",
+      "dst_type": "process",
+      "label": "ldap:389, smb:445, netlogon:445",
+      "protocol": "TCP",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H14",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H14",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H15",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H15",
+      "dst_type": "process",
+      "label": "http:8090",
+      "protocol": "TCP",
+      "ports": [
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H16",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443",
+      "protocol": "TCP",
+      "ports": [
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H17",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H17",
+      "dst_type": "process",
+      "label": "http:8080",
+      "protocol": "TCP",
+      "ports": [
+        8080
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H12_H26",
+      "kind": "firewall_service_flow",
+      "src": "H12",
+      "src_type": "process",
+      "dst": "H26",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H13_H08",
+      "kind": "firewall_service_flow",
+      "src": "H13",
+      "src_type": "process",
+      "dst": "H08",
+      "dst_type": "process",
+      "label": "rdp:3389",
+      "protocol": "TCP",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H13_H19",
+      "kind": "firewall_service_flow",
+      "src": "H13",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H13_H27",
+      "kind": "firewall_service_flow",
+      "src": "H13",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H14_H19",
+      "kind": "firewall_service_flow",
+      "src": "H14",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H14_H27",
+      "kind": "firewall_service_flow",
+      "src": "H14",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H15_H19",
+      "kind": "firewall_service_flow",
+      "src": "H15",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H15_H27",
+      "kind": "firewall_service_flow",
+      "src": "H15",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H16_H19",
+      "kind": "firewall_service_flow",
+      "src": "H16",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H16_H27",
+      "kind": "firewall_service_flow",
+      "src": "H16",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H17_H19",
+      "kind": "firewall_service_flow",
+      "src": "H17",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H17_H27",
+      "kind": "firewall_service_flow",
+      "src": "H17",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H18_H19",
+      "kind": "firewall_service_flow",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "H19",
+      "dst_type": "process",
+      "label": "logstash:5044",
+      "protocol": "TCP",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": false,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H18_H27",
+      "kind": "firewall_service_flow",
+      "src": "H18",
+      "src_type": "process",
+      "dst": "H27",
+      "dst_type": "process",
+      "label": "http:3000",
+      "protocol": "TCP",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H23_H01",
+      "kind": "firewall_service_flow",
+      "src": "H23",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H23_H06",
+      "kind": "firewall_service_flow",
+      "src": "H23",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H23_H16",
+      "kind": "firewall_service_flow",
+      "src": "H23",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443, ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H24_H01",
+      "kind": "firewall_service_flow",
+      "src": "H24",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H24_H06",
+      "kind": "firewall_service_flow",
+      "src": "H24",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H24_H16",
+      "kind": "firewall_service_flow",
+      "src": "H24",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443, ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H25_H01",
+      "kind": "firewall_service_flow",
+      "src": "H25",
+      "src_type": "process",
+      "dst": "H01",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H25_H06",
+      "kind": "firewall_service_flow",
+      "src": "H25",
+      "src_type": "process",
+      "dst": "H06",
+      "dst_type": "process",
+      "label": "http:80",
+      "protocol": "TCP",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "id": "FW_H25_H16",
+      "kind": "firewall_service_flow",
+      "src": "H25",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443, ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H07",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H07",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H08",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H08",
+      "dst_type": "process",
+      "label": "rdp:3389",
+      "protocol": "TCP",
+      "ports": [
+        3389
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H10",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H10",
+      "dst_type": "process",
+      "label": "spooler:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H11",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H11",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H16",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443, ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H18",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H18",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H20",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "mysql:3306",
+      "protocol": "TCP",
+      "ports": [
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H21",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H21",
+      "dst_type": "process",
+      "label": "postgres:5432",
+      "protocol": "TCP",
+      "ports": [
+        5432
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H22",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H22",
+      "dst_type": "process",
+      "label": "postgres:5432",
+      "protocol": "TCP",
+      "ports": [
+        5432
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H26_H25",
+      "kind": "firewall_service_flow",
+      "src": "H26",
+      "src_type": "process",
+      "dst": "H25",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H07",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H07",
+      "dst_type": "process",
+      "label": "smb:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H08",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H08",
+      "dst_type": "process",
+      "label": "rdp:3389",
+      "protocol": "TCP",
+      "ports": [
+        3389
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H10",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H10",
+      "dst_type": "process",
+      "label": "spooler:445",
+      "protocol": "TCP",
+      "ports": [
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H11",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H11",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H16",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H16",
+      "dst_type": "process",
+      "label": "https:443, ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H18",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H18",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H20",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H20",
+      "dst_type": "process",
+      "label": "mysql:3306",
+      "protocol": "TCP",
+      "ports": [
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H21",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H21",
+      "dst_type": "process",
+      "label": "postgres:5432",
+      "protocol": "TCP",
+      "ports": [
+        5432
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H22",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H22",
+      "dst_type": "process",
+      "label": "postgres:5432",
+      "protocol": "TCP",
+      "ports": [
+        5432
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    },
+    {
+      "id": "FW_H27_H25",
+      "kind": "firewall_service_flow",
+      "src": "H27",
+      "src_type": "process",
+      "dst": "H25",
+      "dst_type": "process",
+      "label": "ssh:22",
+      "protocol": "TCP",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false
+    }
+  ]
+}

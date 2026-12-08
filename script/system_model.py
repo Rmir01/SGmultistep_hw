@@ -13,7 +13,7 @@ from typing import Any
 
 import networkx as nx
 
-from loader import Host, NetworkModel, load_and_validate
+from LOADER import Host, NetworkModel, load_and_validate
 
 
 def _endpoint_node_id(endpoint: str) -> str:

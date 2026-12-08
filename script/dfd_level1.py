@@ -16,7 +16,7 @@ from typing import Any
 import graphviz
 import networkx as nx
 
-from loader import NetworkModel, load_and_validate
+from LOADER import NetworkModel, load_and_validate
 from system_model import build_system_graph
 
 # Hierarchical Level-1 process numbering aligned with the Level-0 DFD

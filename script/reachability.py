@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 REACHABILITY: Computes the network and service reachability matrix from
-firewall rules, zone topology, listening services, and trust relations.
+firewall rules, zone topology, listening services, data flows, and trust relations.
 Exports CSV (human-readable matrix) and JSON (for Task 4 Attack Graph generation).
 """
 
@@ -13,9 +13,23 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from loader import NetworkModel, load_and_validate
+from LOADER import NetworkModel, load_and_validate
 
 TRUSTED_LAN_ZONES = {"corp-lan", "server-lan", "dev-lan", "db-zone", "mgmt"}
+
+PROTOCOL_DEFAULT_PORTS: dict[str, int] = {
+    "FTP": 21,
+    "SSH": 22,
+    "SMTP": 25,
+    "DNS": 53,
+    "HTTP": 80,
+    "LDAP": 389,
+    "HTTPS": 443,
+    "SMB": 445,
+    "MYSQL": 3306,
+    "RDP": 3389,
+    "POSTGRESQL": 5432,
+}
 
 
 def _entity_zone(entity: str, model: NetworkModel) -> str:
@@ -36,18 +50,9 @@ def build_reachability_matrix(
 ) -> dict[str, Any]:
     """
     Compute directed reachability for all pairs (src, dst) across ['internet', 'H01'..'H27'].
-
-    Each reachable entry records:
-      - reachable (bool)
-      - allowed_ports (list[int]): L4 ports permitted by firewall / LAN policy
-      - reachable_services (list[str]): 'service:port' actually listening on dst
-      - trusts (list[str]): trust relation IDs from src -> dst
-      - data_flows (list[str]): declared flow IDs from src -> dst
-      - label (str): compact cell string for CSV output (e.g. '1 (mysql:3306)' or '0')
     """
     entities = ["internet"] + sorted(model.hosts.keys())
 
-    # Index trust relations and declared data flows by (src, dst)
     trusts_by_pair: dict[tuple[str, str], list[str]] = {}
     for tr in model.trust_relations.values():
         trusts_by_pair.setdefault((tr.from_host, tr.to_host), []).append(
@@ -55,10 +60,14 @@ def build_reachability_matrix(
         )
 
     flows_by_pair: dict[tuple[str, str], list[str]] = {}
+    flow_ports_by_pair: dict[tuple[str, str], set[int]] = {}
     for df in model.data_flows.values():
         src_ep = "internet" if df.src.startswith("ext-") else df.src
         dst_ep = "internet" if df.dst.startswith("ext-") else df.dst
         flows_by_pair.setdefault((src_ep, dst_ep), []).append(f"{df.id}:{df.protocol}")
+        default_port = PROTOCOL_DEFAULT_PORTS.get(df.protocol.upper())
+        if default_port is not None:
+            flow_ports_by_pair.setdefault((src_ep, dst_ep), set()).add(default_port)
 
     matrix: dict[str, dict[str, dict[str, Any]]] = {src: {} for src in entities}
 
@@ -78,6 +87,7 @@ def build_reachability_matrix(
 
             dst_zone = _entity_zone(dst, model)
             allowed_ports: set[int] = set()
+            explicit_host_ports: set[int] = set()
 
             # 1. Explicit firewall rules (default-deny)
             for rule in model.firewall_rules:
@@ -87,6 +97,8 @@ def build_reachability_matrix(
                     _matches_rule_endpoint(dst, rule.dst_zone, rule.dst_host, model)
                 ):
                     allowed_ports.update(rule.ports)
+                    if rule.src_host != "*" or rule.dst_host != "*":
+                        explicit_host_ports.update(rule.ports)
 
             # 2. Intra-zone switched LAN connectivity for trusted internal zones
             if (
@@ -100,17 +112,24 @@ def build_reachability_matrix(
                     if svc.port > 0:
                         allowed_ports.add(svc.port)
 
-            # 3. Intersect permitted ports with active network services on destination
+            # 3. Match permitted ports with active services on destination, plus
+            #    ports backed by declared data_flows / host-specific rules when omitted in JSON
             reachable_services: list[str] = []
             if dst == "internet":
-                # Outbound internet browsing (80, 443)
                 for p in sorted(allowed_ports):
                     proto = "https" if p == 443 else ("http" if p == 80 else "tcp")
                     reachable_services.append(f"{proto}:{p}")
             else:
-                for svc in model.hosts[dst].services:
-                    if svc.port > 0 and svc.port in allowed_ports:
-                        reachable_services.append(f"{svc.name}:{svc.port}")
+                declared_by_port = {
+                    svc.port: svc.name for svc in model.hosts[dst].services if svc.port > 0
+                }
+                implied_ports = allowed_ports & flow_ports_by_pair.get((src, dst), set())
+                for p in sorted(allowed_ports):
+                    if p in declared_by_port:
+                        reachable_services.append(f"{declared_by_port[p]}:{p}")
+                    elif p in implied_ports:
+                        proto = "ssh" if p == 22 else "tcp"
+                        reachable_services.append(f"{proto}:{p} (flow-implied)")
 
             pair_trusts = trusts_by_pair.get((src, dst), [])
             pair_flows = flows_by_pair.get((src, dst), [])
@@ -176,7 +195,7 @@ def main() -> None:
     print(f"[OK] Reachability matrix exported to: {csv_path} and {json_path}")
     print(f"     Directed reachable pairs: {len(reachable_pairs)} / {len(entities) * (len(entities) - 1)}")
     print(f"     Directly reachable from internet: {internet_targets}")
-    print(f"     Inbound reachability to H22 (db-hr): {h22_inbound} (only H18 backup over SSH)")
+    print(f"     Inbound reachability to H22 (db-hr): {h22_inbound}")
     print(f"     Shadow firewall check — H01 -> H20: {matrix['H01']['H20']['label']}")
 
 

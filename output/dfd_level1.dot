@@ -1,0 +1,284 @@
+digraph ACME_Level1_DFD {
+	bgcolor=white dpi=200 fontname=Helvetica fontsize=16 label="ACME Retail Ltd - hw network — Level-1 Data Flow Diagram (Automated)" labelloc=t nodesep=0.45 rankdir=LR ranksep=1.05 splines=polyline
+	node [fontname=Helvetica fontsize=10]
+	edge [fontname=Helvetica fontsize=8.5]
+	subgraph cluster_internet {
+		bgcolor="#FFF8F8" color="#C62828" fontcolor="#C62828" fontsize=11 label="TRUST BOUNDARY: internet [UNTRUSTED]" penwidth=2.0 style="dashed,rounded"
+		"ext-customer" [label="ext-customer
+[External Entity]" color="#1E4E79" fillcolor="#E3EDF7" shape=box style="filled,bold"]
+		"ext-partner" [label="ext-partner
+[External Entity]" color="#1E4E79" fillcolor="#E3EDF7" shape=box style="filled,bold"]
+		"ext-employee" [label="ext-employee
+[External Entity]" color="#1E4E79" fillcolor="#E3EDF7" shape=box style="filled,bold"]
+	}
+	subgraph cluster_dmz {
+		bgcolor="#FFF8F8" color="#C62828" fontcolor="#C62828" fontsize=11 label="TRUST BOUNDARY: dmz [UNTRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H01 [label="1.1 Serve Storefront
+(H01: web-shop)
+[http:80, https:443]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H02 [label="3.4 Resolve Public DNS
+(H02: dns)
+[dns:53]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H03 [label="3.2 Relay Email
+(H03: mail-gw)
+[smtp:25, https:443]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H04 [label="3.1 Terminate VPN Sessions
+(H04: vpn-gw)
+[https:443]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H05 [label="2.1 Exchange Partner Files
+(H05: ftp-partners)
+[ftp:21]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H06 [label="3.3 Proxy Intranet Apps
+(H06: reverse-proxy)
+[http:80]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H01 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H01</B><BR/>catalogue, orders-cache</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H02 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H02</B><BR/>zone-files</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H03 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H03</B><BR/>mailboxes</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H04 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H04</B><BR/>vpn-credentials</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H05 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H05</B><BR/>partner-files</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	subgraph cluster_corp_lan {
+		bgcolor="#F7FBF8" color="#2E7D32" fontcolor="#2E7D32" fontsize=11 label="TRUST BOUNDARY: corp-lan [TRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H07 [label="10.1 Operate Reception Endpoint
+(H07: ws-reception)
+[smb:445]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H08 [label="10.2 Operate Finance Endpoint
+(H08: ws-finance)
+[rdp:3389]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H09 [label="10.3 Operate Engineer Endpoint
+(H09: ws-engineer)
+[local-only]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H10 [label="10.4 Operate HR Endpoint
+(H10: ws-hr)
+[spooler:445]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H11 [label="10.5 Administer Systems (Admin WS)
+(H11: ws-admin)
+[ssh:22]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H12 [label="10.6 Print Office Documents
+(H12: printer-floor2)
+[http:80]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H07 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H07</B><BR/>user-files</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H08 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H08</B><BR/>user-files</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H09 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H09</B><BR/>user-files</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H10 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H10</B><BR/>user-files</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H11 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H11</B><BR/>user-files, domain-admin-credentials-cached</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H12 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H12</B><BR/>user-files</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	subgraph cluster_server_lan {
+		bgcolor="#F7FBF8" color="#2E7D32" fontcolor="#2E7D32" fontsize=11 label="TRUST BOUNDARY: server-lan [TRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H13 [label="7.1 Authenticate Directory
+(H13: dc01)
+[ldap:389, smb:445, netlogon:445]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H14 [label="7.2 Serve Shared Files
+(H14: fileserver)
+[smb:445]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H15 [label="8.1 Host Intranet Wiki
+(H15: wiki)
+[http:8090]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H16 [label="6.1 Host Git Repositories
+(H16: gitlab)
+[https:443, ssh:22]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H17 [label="1.2 Process Backend Orders
+(H17: app-server)
+[http:8080]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H18 [label="4.1 Backup Enterprise Databases
+(H18: backup)
+[ssh:22]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H19 [label="5.1 Aggregate Audit Logs
+(H19: log-server)
+[logstash:5044]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H13 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H13</B><BR/>ad-database, password-hashes</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H14 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H14</B><BR/>shared-documents</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H15 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H15</B><BR/>internal-docs</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H16 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H16</B><BR/>source-code, deploy-keys</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H17 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H17</B><BR/>session-data, db-credentials</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H18 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H18</B><BR/>db-backups</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H19 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H19</B><BR/>audit-logs</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	subgraph cluster_dev_lan {
+		bgcolor="#F7FBF8" color="#2E7D32" fontcolor="#2E7D32" fontsize=11 label="TRUST BOUNDARY: dev-lan [TRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H23 [label="6.2 Develop Application Code
+(H23: dev-ws1)
+[http:8080]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H24 [label="6.3 Run Test CMS
+(H24: test-cms)
+[http:80]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H25 [label="6.4 Execute CI Pipelines
+(H25: ci-runner)
+[ssh:22]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H23 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H23</B><BR/>source-checkouts</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H24 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H24</B><BR/>test-data</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H25 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H25</B><BR/>deploy-keys</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	subgraph cluster_db_zone {
+		bgcolor="#F7FBF8" color="#2E7D32" fontcolor="#2E7D32" fontsize=11 label="TRUST BOUNDARY: db-zone [TRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H20 [label="9.1 Store Customer Data
+(H20: db-customers)
+[mysql:3306]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H21 [label="9.2 Store Finance Data
+(H21: db-finance)
+[postgres:5432]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H22 [label="9.3 Store HR Data
+(H22: db-hr)
+[postgres:5432]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H20 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H20</B><BR/>customer-pii, payment-tokens</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H21 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H21</B><BR/>ledger, payroll</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H22 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H22</B><BR/>hr-records</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	subgraph cluster_mgmt {
+		bgcolor="#F7FBF8" color="#2E7D32" fontcolor="#2E7D32" fontsize=11 label="TRUST BOUNDARY: mgmt [TRUSTED]" penwidth=2.0 style="dashed,rounded"
+		H26 [label="11.1 Broker Admin SSH Sessions
+(H26: jump-host)
+[ssh:22]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		H27 [label="5.2 Visualize Metrics
+(H27: monitoring)
+[http:3000]" color="#7A5C00" fillcolor="#FFFDF0" penwidth=1.4 shape=ellipse style=filled]
+		D_H26 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H26</B><BR/>ssh-keys</FONT></TD></TR></TABLE>> shape=plaintext]
+		D_H27 [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5"><TR><TD SIDES="TB" BGCOLOR="#E8F5E9" COLOR="#1B5E20"><FONT POINT-SIZE="9"><B>D_H27</B><BR/>dashboards</FONT></TD></TR></TABLE>> shape=plaintext]
+	}
+	H01 -> D_H01 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H02 -> D_H02 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H03 -> D_H03 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H04 -> D_H04 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H05 -> D_H05 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H07 -> D_H07 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H08 -> D_H08 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H09 -> D_H09 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H10 -> D_H10 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H11 -> D_H11 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H12 -> D_H12 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H13 -> D_H13 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H14 -> D_H14 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H15 -> D_H15 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H16 -> D_H16 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H17 -> D_H17 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H18 -> D_H18 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H19 -> D_H19 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H20 -> D_H20 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H21 -> D_H21 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H22 -> D_H22 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H23 -> D_H23 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H24 -> D_H24 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H25 -> D_H25 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H26 -> D_H26 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	H27 -> D_H27 [label="read / write" color="#2E7D32" dir=both fontcolor="#1B5E20" penwidth=1.0 style=solid]
+	"ext-customer" -> H01 [label="[F1] orders (HTTPS)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H01 -> H17 [label="[F2] order-requests (HTTP)" color="#C62828" fontcolor="#C62828" penwidth=2.2 style=solid]
+	H17 -> H20 [label="[F3] customer-records (MySQL)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H17 -> H21 [label="[F4] invoices (PostgreSQL)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H18 -> H20 [label="[F5] db-backup (SSH)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H18 -> H21 [label="[F6] db-backup (SSH)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H18 -> H22 [label="[F7] db-backup (SSH)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	"ext-partner" -> H05 [label="[F8] partner-files (FTP)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	"ext-employee" -> H04 [label="[F9] vpn-session (HTTPS)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H19 -> H27 [label="[F10] metrics (HTTP)" color="#1565C0" fontcolor="#1565C0" penwidth=1.8 style=solid]
+	H01 -> H20 [label="mysql:3306" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H03 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H04 -> H07 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H04 -> H08 [label="rdp:3389" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H04 -> H10 [label="spooler:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H04 -> H11 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H06 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H07 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H08 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H09 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H10 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H11 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H01 [label="http:80, https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H03 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H04 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H13 [label="ldap:389, smb:445, netlogon:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H14 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H15 [label="http:8090" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H16 [label="https:443" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H17 [label="http:8080" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H12 -> H26 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H13 -> H08 [label="rdp:3389" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H13 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H13 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H14 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H14 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H15 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H15 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H16 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H16 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H17 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H17 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H18 -> H19 [label="logstash:5044" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H18 -> H27 [label="http:3000" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H23 -> H01 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H23 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H23 -> H16 [label="https:443, ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H24 -> H01 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H24 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H24 -> H16 [label="https:443, ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H25 -> H01 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H25 -> H06 [label="http:80" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H25 -> H16 [label="https:443, ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H07 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H08 [label="rdp:3389" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H10 [label="spooler:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H11 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H16 [label="https:443, ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H18 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H20 [label="mysql:3306" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H21 [label="postgres:5432" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H22 [label="postgres:5432" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H26 -> H25 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H07 [label="smb:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H08 [label="rdp:3389" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H10 [label="spooler:445" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H11 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H16 [label="https:443, ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H18 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H20 [label="mysql:3306" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H21 [label="postgres:5432" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H22 [label="postgres:5432" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+	H27 -> H25 [label="ssh:22" color="#90A4AE" fontcolor="#607D8B" penwidth=0.9 style=dashed]
+}

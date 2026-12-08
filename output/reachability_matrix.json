@@ -1,0 +1,7699 @@
+{
+  "entities": [
+    "internet",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "H21",
+    "H22",
+    "H23",
+    "H24",
+    "H25",
+    "H26",
+    "H27"
+  ],
+  "matrix": {
+    "internet": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F1:HTTPS"
+        ],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": true,
+        "allowed_ports": [
+          53
+        ],
+        "reachable_services": [
+          "dns:53"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (dns:53)"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          25,
+          443
+        ],
+        "reachable_services": [
+          "smtp:25",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smtp:25; https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F9:HTTPS"
+        ],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": true,
+        "allowed_ports": [
+          21
+        ],
+        "reachable_services": [
+          "ftp:21"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F8:FTP"
+        ],
+        "label": "1 (ftp:21)"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H01": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F2:HTTP"
+        ],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          3306
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (mysql:3306)"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H02": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H03": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H04": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H05": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H06": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H07": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H08": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H09": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H10": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H11": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H12": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [
+          "T6:cached-domain-admin-credentials->root"
+        ],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445; trust=T6)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H12": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H04": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          389,
+          443,
+          445,
+          8080,
+          8090
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H13": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [
+          "T7:domain-admin->root"
+        ],
+        "data_flows": [],
+        "label": "1 (smb:445; trust=T7)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [
+          "T8:domain-admin->root"
+        ],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H14": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H15": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H16": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [
+          "T4:ci-deploy-key->user"
+        ],
+        "data_flows": [],
+        "label": "1 (http:8080; trust=T4)"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H17": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          3306
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [
+          "T9:db-credentials-in-config->user"
+        ],
+        "data_flows": [
+          "F3:MySQL"
+        ],
+        "label": "1 (mysql:3306; trust=T9)"
+      },
+      "H21": {
+        "reachable": true,
+        "allowed_ports": [
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F4:PostgreSQL"
+        ],
+        "label": "1 (postgres:5432)"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H18": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H19": {
+        "reachable": true,
+        "allowed_ports": [
+          5044
+        ],
+        "reachable_services": [
+          "logstash:5044"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (logstash:5044)"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [
+          "F5:SSH"
+        ],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [
+          "T3:backup-agent-credentials->user"
+        ],
+        "data_flows": [
+          "F6:SSH"
+        ],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [
+          "F7:SSH"
+        ],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H19": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": true,
+        "allowed_ports": [
+          389,
+          445
+        ],
+        "reachable_services": [
+          "ldap:389",
+          "smb:445",
+          "netlogon:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ldap:389; smb:445; netlogon:445)"
+      },
+      "H14": {
+        "reachable": true,
+        "allowed_ports": [
+          445
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H15": {
+        "reachable": true,
+        "allowed_ports": [
+          8090
+        ],
+        "reachable_services": [
+          "http:8090"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8090)"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [
+          "F10:HTTP"
+        ],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H20": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H21": {
+        "reachable": true,
+        "allowed_ports": [
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H22": {
+        "reachable": true,
+        "allowed_ports": [
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H21": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          3306
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (mysql:3306)"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H22": {
+        "reachable": true,
+        "allowed_ports": [
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H22": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          3306
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (mysql:3306)"
+      },
+      "H21": {
+        "reachable": true,
+        "allowed_ports": [
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H23": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H24": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H25": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H24": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H25": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H25": {
+      "internet": {
+        "reachable": true,
+        "allowed_ports": [
+          80,
+          443
+        ],
+        "reachable_services": [
+          "http:80",
+          "https:443"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80; https:443)"
+      },
+      "H01": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H07": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H08": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H11": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [
+          "T5:runner-token->user"
+        ],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22; trust=T5)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H21": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H22": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H23": {
+        "reachable": true,
+        "allowed_ports": [
+          8080
+        ],
+        "reachable_services": [
+          "http:8080"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:8080)"
+      },
+      "H24": {
+        "reachable": true,
+        "allowed_ports": [
+          80
+        ],
+        "reachable_services": [
+          "http:80"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:80)"
+      },
+      "H25": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      }
+    },
+    "H26": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [
+          "T1:ssh-key->user"
+        ],
+        "data_flows": [],
+        "label": "1 (ssh:22; trust=T1)"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [
+          "T2:ssh-key->user"
+        ],
+        "data_flows": [],
+        "label": "1 (mysql:3306; trust=T2)"
+      },
+      "H21": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H22": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H26": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      },
+      "H27": {
+        "reachable": true,
+        "allowed_ports": [
+          3000
+        ],
+        "reachable_services": [
+          "http:3000"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (http:3000)"
+      }
+    },
+    "H27": {
+      "internet": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H01": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H02": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H03": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H04": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H05": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H06": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H07": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "smb:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (smb:445)"
+      },
+      "H08": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "rdp:3389"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (rdp:3389)"
+      },
+      "H09": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H10": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "spooler:445"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (spooler:445)"
+      },
+      "H11": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H12": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          445,
+          3389
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H13": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H14": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H15": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H16": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "https:443",
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (https:443; ssh:22)"
+      },
+      "H17": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H18": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H19": {
+        "reachable": false,
+        "allowed_ports": [
+          22,
+          443
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H20": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "mysql:3306"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (mysql:3306)"
+      },
+      "H21": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H22": {
+        "reachable": true,
+        "allowed_ports": [
+          22,
+          3306,
+          5432
+        ],
+        "reachable_services": [
+          "postgres:5432"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (postgres:5432)"
+      },
+      "H23": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H24": {
+        "reachable": false,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "0"
+      },
+      "H25": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H26": {
+        "reachable": true,
+        "allowed_ports": [
+          22
+        ],
+        "reachable_services": [
+          "ssh:22"
+        ],
+        "trusts": [],
+        "data_flows": [],
+        "label": "1 (ssh:22)"
+      },
+      "H27": {
+        "reachable": false,
+        "allowed_ports": [],
+        "reachable_services": [],
+        "trusts": [],
+        "data_flows": [],
+        "label": "-"
+      }
+    }
+  }
+}

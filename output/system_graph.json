@@ -1,0 +1,4648 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "name": "ACME Retail Ltd - hw network",
+    "version": "1.0",
+    "cvss_version": "3.1"
+  },
+  "nodes": [
+    {
+      "node_type": "zone",
+      "zone_id": "internet",
+      "trusted": false,
+      "id": "zone:internet"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "dmz",
+      "trusted": false,
+      "id": "zone:dmz"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "corp-lan",
+      "trusted": true,
+      "id": "zone:corp-lan"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "server-lan",
+      "trusted": true,
+      "id": "zone:server-lan"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "dev-lan",
+      "trusted": true,
+      "id": "zone:dev-lan"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "db-zone",
+      "trusted": true,
+      "id": "zone:db-zone"
+    },
+    {
+      "node_type": "zone",
+      "zone_id": "mgmt",
+      "trusted": true,
+      "id": "zone:mgmt"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H01",
+      "name": "web-shop",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Ubuntu 20.04",
+      "role": "Public e-commerce front end",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "www-data",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "catalogue",
+        "orders-cache"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-41773",
+          "service": "https"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H01"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H01",
+      "zone": "dmz",
+      "name": "http",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 80,
+      "exposure": "network",
+      "id": "service:H01:http"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H01",
+      "zone": "dmz",
+      "name": "https",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 443,
+      "exposure": "network",
+      "id": "service:H01:https"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H02",
+      "name": "dns",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Debian 11",
+      "role": "Public DNS",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "bind",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "zone-files"
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "id": "host:H02"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H02",
+      "zone": "dmz",
+      "name": "dns",
+      "product": "BIND",
+      "version": "9.16.1",
+      "port": 53,
+      "exposure": "network",
+      "id": "service:H02:dns"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H03",
+      "name": "mail-gw",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Windows Server 2016",
+      "role": "Mail gateway",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "SYSTEM",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        "mailboxes"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-26855",
+          "service": "https"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H03"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H03",
+      "zone": "dmz",
+      "name": "smtp",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 25,
+      "exposure": "network",
+      "id": "service:H03:smtp"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H03",
+      "zone": "dmz",
+      "name": "https",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 443,
+      "exposure": "network",
+      "id": "service:H03:https"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H04",
+      "name": "vpn-gw",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Pulse Secure appliance",
+      "role": "Remote-access VPN",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "admin",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        "vpn-credentials"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-11510",
+          "service": "https"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H04"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H04",
+      "zone": "dmz",
+      "name": "https",
+      "product": "Pulse Connect Secure",
+      "version": "9.0R3",
+      "port": 443,
+      "exposure": "network",
+      "id": "service:H04:https"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H05",
+      "name": "ftp-partners",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Ubuntu 18.04",
+      "role": "Partner file exchange",
+      "criticality": 1,
+      "accounts": [
+        {
+          "user": "ftp",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "partner-files"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2011-2523",
+          "service": "ftp"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H05"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H05",
+      "zone": "dmz",
+      "name": "ftp",
+      "product": "vsftpd",
+      "version": "2.3.4",
+      "port": 21,
+      "exposure": "network",
+      "id": "service:H05:ftp"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H06",
+      "name": "reverse-proxy",
+      "zone": "dmz",
+      "trusted": false,
+      "os": "Debian 11",
+      "role": "Reverse proxy for intranet apps",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "www",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "id": "host:H06"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H06",
+      "zone": "dmz",
+      "name": "http",
+      "product": "nginx",
+      "version": "1.22.1",
+      "port": 80,
+      "exposure": "network",
+      "id": "service:H06:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H07",
+      "name": "ws-reception",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-0144",
+          "service": "smb"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H07"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H07",
+      "zone": "corp-lan",
+      "name": "smb",
+      "product": "SMBv1",
+      "version": "1.0",
+      "port": 445,
+      "exposure": "network",
+      "id": "service:H07:smb"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H08",
+      "name": "ws-finance",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-0708",
+          "service": "rdp"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H08"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H08",
+      "zone": "corp-lan",
+      "name": "rdp",
+      "product": "Microsoft RDP",
+      "version": "6.1",
+      "port": 3389,
+      "exposure": "network",
+      "id": "service:H08:rdp"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H09",
+      "name": "ws-engineer",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H09"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H09",
+      "zone": "corp-lan",
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H09:polkit"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H10",
+      "name": "ws-hr",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Windows 10 1909",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-34527",
+          "service": "spooler"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H10"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H10",
+      "zone": "corp-lan",
+      "name": "spooler",
+      "product": "Print Spooler",
+      "version": "10.0.18363",
+      "port": 445,
+      "exposure": "network",
+      "id": "service:H10:spooler"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H11",
+      "name": "ws-admin",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "sysadmin",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files",
+        "domain-admin-credentials-cached"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H11"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H11",
+      "zone": "corp-lan",
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H11:sudo"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H11",
+      "zone": "corp-lan",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "exposure": "network",
+      "id": "service:H11:ssh"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H12",
+      "name": "printer-floor2",
+      "zone": "corp-lan",
+      "trusted": true,
+      "os": "Embedded",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "user-files"
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [
+        {
+          "id": "MC1",
+          "description": "Default administrator credentials on web UI",
+          "service": "http",
+          "grants": "user"
+        }
+      ],
+      "id": "host:H12"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H12",
+      "zone": "corp-lan",
+      "name": "http",
+      "product": "Embedded web UI",
+      "version": "1.0",
+      "port": 80,
+      "exposure": "network",
+      "id": "service:H12:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H13",
+      "name": "dc01",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Windows Server 2016",
+      "role": "Domain controller",
+      "criticality": 5,
+      "accounts": [
+        {
+          "user": "Administrator",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        "ad-database",
+        "password-hashes"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2020-1472",
+          "service": "netlogon"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H13"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H13",
+      "zone": "server-lan",
+      "name": "ldap",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 389,
+      "exposure": "network",
+      "id": "service:H13:ldap"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H13",
+      "zone": "server-lan",
+      "name": "smb",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 445,
+      "exposure": "network",
+      "id": "service:H13:smb"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H13",
+      "zone": "server-lan",
+      "name": "netlogon",
+      "product": "Netlogon",
+      "version": "2016",
+      "port": 445,
+      "exposure": "network",
+      "id": "service:H13:netlogon"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H14",
+      "name": "fileserver",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 16.04",
+      "role": "File server",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "smbuser",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "shared-documents"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-7494",
+          "service": "smb"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H14"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H14",
+      "zone": "server-lan",
+      "name": "smb",
+      "product": "Samba",
+      "version": "4.5.9",
+      "port": 445,
+      "exposure": "network",
+      "id": "service:H14:smb"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H15",
+      "name": "wiki",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Intranet wiki",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "confluence",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "internal-docs"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-26134",
+          "service": "http"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H15"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H15",
+      "zone": "server-lan",
+      "name": "http",
+      "product": "Atlassian Confluence",
+      "version": "7.18.0",
+      "port": 8090,
+      "exposure": "network",
+      "id": "service:H15:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H16",
+      "name": "gitlab",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Source code and CI",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "git",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "source-code",
+        "deploy-keys"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-22205",
+          "service": "https"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H16"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H16",
+      "zone": "server-lan",
+      "name": "https",
+      "product": "GitLab CE",
+      "version": "13.9.3",
+      "port": 443,
+      "exposure": "network",
+      "id": "service:H16:https"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H16",
+      "zone": "server-lan",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "exposure": "network",
+      "id": "service:H16:ssh"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H17",
+      "name": "app-server",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 18.04",
+      "role": "Business application backend",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "tomcat",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "session-data",
+        "db-credentials"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-5638",
+          "service": "http"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H17"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H17",
+      "zone": "server-lan",
+      "name": "http",
+      "product": "Apache Struts",
+      "version": "2.3.31",
+      "port": 8080,
+      "exposure": "network",
+      "id": "service:H17:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H18",
+      "name": "backup",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04 (kernel 5.10.0)",
+      "role": "Backup server",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "backup",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "db-backups"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-0847",
+          "service": "kernel"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H18"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H18",
+      "zone": "server-lan",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "exposure": "network",
+      "id": "service:H18:ssh"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H18",
+      "zone": "server-lan",
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "5.10.0",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H18:kernel"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H19",
+      "name": "log-server",
+      "zone": "server-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Central logging",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "logstash",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "audit-logs"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-44228",
+          "service": "logstash"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H19"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H19",
+      "zone": "server-lan",
+      "name": "logstash",
+      "product": "Apache Log4j2 (Logstash)",
+      "version": "2.14.1",
+      "port": 5044,
+      "exposure": "network",
+      "id": "service:H19:logstash"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H20",
+      "name": "db-customers",
+      "zone": "db-zone",
+      "trusted": true,
+      "os": "Ubuntu 14.04 (kernel 3.13)",
+      "role": "Customer database",
+      "criticality": 5,
+      "accounts": [
+        {
+          "user": "mysql",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "customer-pii",
+        "payment-tokens"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2012-2122",
+          "service": "mysql"
+        },
+        {
+          "cve": "CVE-2016-5195",
+          "service": "kernel"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H20"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H20",
+      "zone": "db-zone",
+      "name": "mysql",
+      "product": "MySQL",
+      "version": "5.5.22",
+      "port": 3306,
+      "exposure": "network",
+      "id": "service:H20:mysql"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H20",
+      "zone": "db-zone",
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "3.13",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H20:kernel"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H21",
+      "name": "db-finance",
+      "zone": "db-zone",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Finance database",
+      "criticality": 5,
+      "accounts": [
+        {
+          "user": "postgres",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "ledger",
+        "payroll"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H21"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H21",
+      "zone": "db-zone",
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "12.9",
+      "port": 5432,
+      "exposure": "network",
+      "id": "service:H21:postgres"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H21",
+      "zone": "db-zone",
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H21:polkit"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H22",
+      "name": "db-hr",
+      "zone": "db-zone",
+      "trusted": true,
+      "os": "Debian 12",
+      "role": "HR database (fully patched)",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "postgres",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "hr-records"
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "id": "host:H22"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H22",
+      "zone": "db-zone",
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "15.4",
+      "port": 5432,
+      "exposure": "network",
+      "id": "service:H22:postgres"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H23",
+      "name": "dev-ws1",
+      "zone": "dev-lan",
+      "trusted": true,
+      "os": "Ubuntu 22.04",
+      "role": "Developer workstation",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "dev1",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "source-checkouts"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-22965",
+          "service": "http"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H23"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H23",
+      "zone": "dev-lan",
+      "name": "http",
+      "product": "Spring Framework on Tomcat",
+      "version": "5.3.17",
+      "port": 8080,
+      "exposure": "network",
+      "id": "service:H23:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H24",
+      "name": "test-cms",
+      "zone": "dev-lan",
+      "trusted": true,
+      "os": "Ubuntu 18.04",
+      "role": "Test CMS",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "www-data",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "test-data"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-7600",
+          "service": "http"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H24"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H24",
+      "zone": "dev-lan",
+      "name": "http",
+      "product": "Drupal",
+      "version": "8.4.5",
+      "port": 80,
+      "exposure": "network",
+      "id": "service:H24:http"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H25",
+      "name": "ci-runner",
+      "zone": "dev-lan",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "CI runner",
+      "criticality": 3,
+      "accounts": [
+        {
+          "user": "runner",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "deploy-keys"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H25"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H25",
+      "zone": "dev-lan",
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "exposure": "local",
+      "id": "service:H25:sudo"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H25",
+      "zone": "dev-lan",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "exposure": "network",
+      "id": "service:H25:ssh"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H26",
+      "name": "jump-host",
+      "zone": "mgmt",
+      "trusted": true,
+      "os": "Ubuntu 18.04",
+      "role": "Administrative jump host",
+      "criticality": 4,
+      "accounts": [
+        {
+          "user": "ops",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "ssh-keys"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-15473",
+          "service": "ssh"
+        }
+      ],
+      "misconfigurations": [
+        {
+          "id": "MC2",
+          "description": "SSH password authentication enabled, no lockout",
+          "service": "ssh",
+          "grants": "user"
+        }
+      ],
+      "id": "host:H26"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H26",
+      "zone": "mgmt",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "7.7",
+      "port": 22,
+      "exposure": "network",
+      "id": "service:H26:ssh"
+    },
+    {
+      "node_type": "host",
+      "host_id": "H27",
+      "name": "monitoring",
+      "zone": "mgmt",
+      "trusted": true,
+      "os": "Ubuntu 20.04",
+      "role": "Monitoring",
+      "criticality": 2,
+      "accounts": [
+        {
+          "user": "grafana",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        "dashboards"
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-43798",
+          "service": "http"
+        }
+      ],
+      "misconfigurations": [],
+      "id": "host:H27"
+    },
+    {
+      "node_type": "service",
+      "host_id": "H27",
+      "zone": "mgmt",
+      "name": "http",
+      "product": "Grafana",
+      "version": "8.3.0",
+      "port": 3000,
+      "exposure": "network",
+      "id": "service:H27:http"
+    },
+    {
+      "node_type": "external",
+      "external_id": "ext-customer",
+      "zone": "internet",
+      "trusted": false,
+      "id": "external:ext-customer"
+    },
+    {
+      "node_type": "external",
+      "external_id": "ext-partner",
+      "zone": "internet",
+      "trusted": false,
+      "id": "external:ext-partner"
+    },
+    {
+      "node_type": "external",
+      "external_id": "ext-employee",
+      "zone": "internet",
+      "trusted": false,
+      "id": "external:ext-employee"
+    }
+  ],
+  "edges": [
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:internet",
+      "target": "external:ext-customer",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:internet",
+      "target": "external:ext-partner",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:internet",
+      "target": "external:ext-employee",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H01",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H02",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H03",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H04",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H05",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dmz",
+      "target": "host:H06",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H07",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H08",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H09",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H10",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H11",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:corp-lan",
+      "target": "host:H12",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H13",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H14",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H15",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H16",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H17",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H18",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:server-lan",
+      "target": "host:H19",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dev-lan",
+      "target": "host:H23",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dev-lan",
+      "target": "host:H24",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:dev-lan",
+      "target": "host:H25",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:db-zone",
+      "target": "host:H20",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:db-zone",
+      "target": "host:H21",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:db-zone",
+      "target": "host:H22",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:mgmt",
+      "target": "host:H26",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "zone:mgmt",
+      "target": "host:H27",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H01",
+      "target": "service:H01:http",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H01",
+      "target": "service:H01:https",
+      "key": 0
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F2",
+      "protocol": "HTTP",
+      "data": "order-requests",
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "crosses_zone": true,
+      "crosses_trust_boundary": true,
+      "source": "host:H01",
+      "target": "host:H17",
+      "key": "flow:F2"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        8080
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "source": "host:H01",
+      "target": "host:H17",
+      "key": "fw:6:host:H01->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3306
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "db-zone",
+      "source": "host:H01",
+      "target": "host:H20",
+      "key": "fw:9:host:H01->host:H20"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H02",
+      "target": "service:H02:dns",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H03",
+      "target": "service:H03:smtp",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H03",
+      "target": "service:H03:https",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        389,
+        445
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "source": "host:H03",
+      "target": "host:H13",
+      "key": "fw:7:host:H03->host:H13"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H04",
+      "target": "service:H04:https",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H07",
+      "key": "fw:10:host:H04->host:H07"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H08",
+      "key": "fw:10:host:H04->host:H08"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H09",
+      "key": "fw:10:host:H04->host:H09"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H10",
+      "key": "fw:10:host:H04->host:H10"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H11",
+      "key": "fw:10:host:H04->host:H11"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "corp-lan",
+      "source": "host:H04",
+      "target": "host:H12",
+      "key": "fw:10:host:H04->host:H12"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H05",
+      "target": "service:H05:ftp",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H06",
+      "target": "service:H06:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        8090
+      ],
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "source": "host:H06",
+      "target": "host:H15",
+      "key": "fw:8:host:H06->host:H15"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H07",
+      "target": "service:H07:smb",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H13",
+      "key": "fw:11:host:H07->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H14",
+      "key": "fw:11:host:H07->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H15",
+      "key": "fw:11:host:H07->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H16",
+      "key": "fw:11:host:H07->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H17",
+      "key": "fw:11:host:H07->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H18",
+      "key": "fw:11:host:H07->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H07",
+      "target": "host:H19",
+      "key": "fw:11:host:H07->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H01",
+      "key": "fw:12:host:H07->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H02",
+      "key": "fw:12:host:H07->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H03",
+      "key": "fw:12:host:H07->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H04",
+      "key": "fw:12:host:H07->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H05",
+      "key": "fw:12:host:H07->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H07",
+      "target": "host:H06",
+      "key": "fw:12:host:H07->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H07",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H07->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H07",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H07->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H07",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H07->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H07",
+      "target": "host:H26",
+      "key": "fw:14:host:H07->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H07",
+      "target": "host:H27",
+      "key": "fw:14:host:H07->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H08",
+      "target": "service:H08:rdp",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H13",
+      "key": "fw:11:host:H08->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H14",
+      "key": "fw:11:host:H08->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H15",
+      "key": "fw:11:host:H08->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H16",
+      "key": "fw:11:host:H08->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H17",
+      "key": "fw:11:host:H08->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H18",
+      "key": "fw:11:host:H08->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H08",
+      "target": "host:H19",
+      "key": "fw:11:host:H08->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H01",
+      "key": "fw:12:host:H08->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H02",
+      "key": "fw:12:host:H08->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H03",
+      "key": "fw:12:host:H08->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H04",
+      "key": "fw:12:host:H08->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H05",
+      "key": "fw:12:host:H08->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H08",
+      "target": "host:H06",
+      "key": "fw:12:host:H08->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H08",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H08->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H08",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H08->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H08",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H08->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H08",
+      "target": "host:H26",
+      "key": "fw:14:host:H08->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H08",
+      "target": "host:H27",
+      "key": "fw:14:host:H08->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H09",
+      "target": "service:H09:polkit",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H13",
+      "key": "fw:11:host:H09->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H14",
+      "key": "fw:11:host:H09->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H15",
+      "key": "fw:11:host:H09->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H16",
+      "key": "fw:11:host:H09->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H17",
+      "key": "fw:11:host:H09->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H18",
+      "key": "fw:11:host:H09->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H09",
+      "target": "host:H19",
+      "key": "fw:11:host:H09->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H01",
+      "key": "fw:12:host:H09->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H02",
+      "key": "fw:12:host:H09->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H03",
+      "key": "fw:12:host:H09->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H04",
+      "key": "fw:12:host:H09->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H05",
+      "key": "fw:12:host:H09->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H09",
+      "target": "host:H06",
+      "key": "fw:12:host:H09->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H09",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H09->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H09",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H09->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H09",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H09->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H09",
+      "target": "host:H26",
+      "key": "fw:14:host:H09->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H09",
+      "target": "host:H27",
+      "key": "fw:14:host:H09->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H10",
+      "target": "service:H10:spooler",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H13",
+      "key": "fw:11:host:H10->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H14",
+      "key": "fw:11:host:H10->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H15",
+      "key": "fw:11:host:H10->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H16",
+      "key": "fw:11:host:H10->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H17",
+      "key": "fw:11:host:H10->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H18",
+      "key": "fw:11:host:H10->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H10",
+      "target": "host:H19",
+      "key": "fw:11:host:H10->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H01",
+      "key": "fw:12:host:H10->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H02",
+      "key": "fw:12:host:H10->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H03",
+      "key": "fw:12:host:H10->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H04",
+      "key": "fw:12:host:H10->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H05",
+      "key": "fw:12:host:H10->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H10",
+      "target": "host:H06",
+      "key": "fw:12:host:H10->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H10",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H10->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H10",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H10->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H10",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H10->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H10",
+      "target": "host:H26",
+      "key": "fw:14:host:H10->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H10",
+      "target": "host:H27",
+      "key": "fw:14:host:H10->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H11",
+      "target": "service:H11:sudo",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H11",
+      "target": "service:H11:ssh",
+      "key": 0
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T6",
+      "trust_type": "cached-domain-admin-credentials",
+      "grants": "root",
+      "requires": "root on source",
+      "source": "host:H11",
+      "target": "host:H13",
+      "key": "trust:T6"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H13",
+      "key": "fw:11:host:H11->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H14",
+      "key": "fw:11:host:H11->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H15",
+      "key": "fw:11:host:H11->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H16",
+      "key": "fw:11:host:H11->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H17",
+      "key": "fw:11:host:H11->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H18",
+      "key": "fw:11:host:H11->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H11",
+      "target": "host:H19",
+      "key": "fw:11:host:H11->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H01",
+      "key": "fw:12:host:H11->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H02",
+      "key": "fw:12:host:H11->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H03",
+      "key": "fw:12:host:H11->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H04",
+      "key": "fw:12:host:H11->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H05",
+      "key": "fw:12:host:H11->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H11",
+      "target": "host:H06",
+      "key": "fw:12:host:H11->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H11",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H11->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H11",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H11->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H11",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H11->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H11",
+      "target": "host:H26",
+      "key": "fw:14:host:H11->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H11",
+      "target": "host:H27",
+      "key": "fw:14:host:H11->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H12",
+      "target": "service:H12:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H13",
+      "key": "fw:11:host:H12->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H14",
+      "key": "fw:11:host:H12->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H15",
+      "key": "fw:11:host:H12->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H16",
+      "key": "fw:11:host:H12->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H17",
+      "key": "fw:11:host:H12->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H18",
+      "key": "fw:11:host:H12->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H12",
+      "target": "host:H19",
+      "key": "fw:11:host:H12->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H01",
+      "key": "fw:12:host:H12->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H02",
+      "key": "fw:12:host:H12->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H03",
+      "key": "fw:12:host:H12->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H04",
+      "key": "fw:12:host:H12->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H05",
+      "key": "fw:12:host:H12->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "dmz",
+      "source": "host:H12",
+      "target": "host:H06",
+      "key": "fw:12:host:H12->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H12",
+      "target": "external:ext-customer",
+      "key": "fw:13:host:H12->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H12",
+      "target": "external:ext-partner",
+      "key": "fw:13:host:H12->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "internet",
+      "source": "host:H12",
+      "target": "external:ext-employee",
+      "key": "fw:13:host:H12->external:ext-employee"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H12",
+      "target": "host:H26",
+      "key": "fw:14:host:H12->host:H26"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "corp-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H12",
+      "target": "host:H27",
+      "key": "fw:14:host:H12->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H13",
+      "target": "service:H13:ldap",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H13",
+      "target": "service:H13:smb",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H13",
+      "target": "service:H13:netlogon",
+      "key": 0
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T7",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "source": "host:H13",
+      "target": "host:H14",
+      "key": "trust:T7"
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T8",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "source": "host:H13",
+      "target": "host:H26",
+      "key": "trust:T8"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H13",
+      "target": "host:H19",
+      "key": "fw:18:host:H13->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H13",
+      "target": "host:H27",
+      "key": "fw:19:host:H13->host:H27"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H07",
+      "key": "fw:27:host:H13->host:H07"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H08",
+      "key": "fw:27:host:H13->host:H08"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H09",
+      "key": "fw:27:host:H13->host:H09"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H10",
+      "key": "fw:27:host:H13->host:H10"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H11",
+      "key": "fw:27:host:H13->host:H11"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3389
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "corp-lan",
+      "source": "host:H13",
+      "target": "host:H12",
+      "key": "fw:27:host:H13->host:H12"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H14",
+      "target": "service:H14:smb",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H14",
+      "target": "host:H19",
+      "key": "fw:18:host:H14->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H14",
+      "target": "host:H27",
+      "key": "fw:19:host:H14->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H15",
+      "target": "service:H15:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H15",
+      "target": "host:H19",
+      "key": "fw:18:host:H15->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H15",
+      "target": "host:H27",
+      "key": "fw:19:host:H15->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H16",
+      "target": "service:H16:https",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H16",
+      "target": "service:H16:ssh",
+      "key": 0
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T4",
+      "trust_type": "ci-deploy-key",
+      "grants": "user",
+      "requires": null,
+      "source": "host:H16",
+      "target": "host:H17",
+      "key": "trust:T4"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H16",
+      "target": "host:H19",
+      "key": "fw:18:host:H16->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H16",
+      "target": "host:H27",
+      "key": "fw:19:host:H16->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H17",
+      "target": "service:H17:http",
+      "key": 0
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F3",
+      "protocol": "MySQL",
+      "data": "customer-records",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H17",
+      "target": "host:H20",
+      "key": "flow:F3"
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T9",
+      "trust_type": "db-credentials-in-config",
+      "grants": "user",
+      "requires": "user on source",
+      "source": "host:H17",
+      "target": "host:H20",
+      "key": "trust:T9"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3306
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "source": "host:H17",
+      "target": "host:H20",
+      "key": "fw:15:host:H17->host:H20"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F4",
+      "protocol": "PostgreSQL",
+      "data": "invoices",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H17",
+      "target": "host:H21",
+      "key": "flow:F4"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5432
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "source": "host:H17",
+      "target": "host:H21",
+      "key": "fw:16:host:H17->host:H21"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H17",
+      "target": "host:H19",
+      "key": "fw:18:host:H17->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H17",
+      "target": "host:H27",
+      "key": "fw:19:host:H17->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H18",
+      "target": "service:H18:ssh",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H18",
+      "target": "service:H18:kernel",
+      "key": 0
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F5",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H18",
+      "target": "host:H20",
+      "key": "flow:F5"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "source": "host:H18",
+      "target": "host:H20",
+      "key": "fw:17:host:H18->host:H20"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F6",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H18",
+      "target": "host:H21",
+      "key": "flow:F6"
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T3",
+      "trust_type": "backup-agent-credentials",
+      "grants": "user",
+      "requires": null,
+      "source": "host:H18",
+      "target": "host:H21",
+      "key": "trust:T3"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "source": "host:H18",
+      "target": "host:H21",
+      "key": "fw:17:host:H18->host:H21"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F7",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H18",
+      "target": "host:H22",
+      "key": "flow:F7"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "source": "host:H18",
+      "target": "host:H22",
+      "key": "fw:17:host:H18->host:H22"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        5044
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H18",
+      "target": "host:H19",
+      "key": "fw:18:host:H18->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H18",
+      "target": "host:H27",
+      "key": "fw:19:host:H18->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H19",
+      "target": "service:H19:logstash",
+      "key": 0
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F10",
+      "protocol": "HTTP",
+      "data": "metrics",
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "host:H19",
+      "target": "host:H27",
+      "key": "flow:F10"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        3000
+      ],
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "source": "host:H19",
+      "target": "host:H27",
+      "key": "fw:19:host:H19->host:H27"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H20",
+      "target": "service:H20:mysql",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H20",
+      "target": "service:H20:kernel",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H21",
+      "target": "service:H21:postgres",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H21",
+      "target": "service:H21:polkit",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H22",
+      "target": "service:H22:postgres",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H23",
+      "target": "service:H23:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443,
+        22
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H23",
+      "target": "host:H16",
+      "key": "fw:20:host:H23->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H01",
+      "key": "fw:21:host:H23->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H02",
+      "key": "fw:21:host:H23->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H03",
+      "key": "fw:21:host:H23->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H04",
+      "key": "fw:21:host:H23->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H05",
+      "key": "fw:21:host:H23->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H23",
+      "target": "host:H06",
+      "key": "fw:21:host:H23->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H23",
+      "target": "external:ext-customer",
+      "key": "fw:22:host:H23->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H23",
+      "target": "external:ext-partner",
+      "key": "fw:22:host:H23->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H23",
+      "target": "external:ext-employee",
+      "key": "fw:22:host:H23->external:ext-employee"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H24",
+      "target": "service:H24:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443,
+        22
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H24",
+      "target": "host:H16",
+      "key": "fw:20:host:H24->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H01",
+      "key": "fw:21:host:H24->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H02",
+      "key": "fw:21:host:H24->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H03",
+      "key": "fw:21:host:H24->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H04",
+      "key": "fw:21:host:H24->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H05",
+      "key": "fw:21:host:H24->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H24",
+      "target": "host:H06",
+      "key": "fw:21:host:H24->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H24",
+      "target": "external:ext-customer",
+      "key": "fw:22:host:H24->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H24",
+      "target": "external:ext-partner",
+      "key": "fw:22:host:H24->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H24",
+      "target": "external:ext-employee",
+      "key": "fw:22:host:H24->external:ext-employee"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H25",
+      "target": "service:H25:sudo",
+      "key": 0
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H25",
+      "target": "service:H25:ssh",
+      "key": 0
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T5",
+      "trust_type": "runner-token",
+      "grants": "user",
+      "requires": null,
+      "source": "host:H25",
+      "target": "host:H16",
+      "key": "trust:T5"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443,
+        22
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "server-lan",
+      "source": "host:H25",
+      "target": "host:H16",
+      "key": "fw:20:host:H25->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H01",
+      "key": "fw:21:host:H25->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H02",
+      "key": "fw:21:host:H25->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H03",
+      "key": "fw:21:host:H25->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H04",
+      "key": "fw:21:host:H25->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H05",
+      "key": "fw:21:host:H25->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "dmz",
+      "source": "host:H25",
+      "target": "host:H06",
+      "key": "fw:21:host:H25->host:H06"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H25",
+      "target": "external:ext-customer",
+      "key": "fw:22:host:H25->external:ext-customer"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H25",
+      "target": "external:ext-partner",
+      "key": "fw:22:host:H25->external:ext-partner"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "dev-lan",
+      "dst_zone": "internet",
+      "source": "host:H25",
+      "target": "external:ext-employee",
+      "key": "fw:22:host:H25->external:ext-employee"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H26",
+      "target": "service:H26:ssh",
+      "key": 0
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T1",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null,
+      "source": "host:H26",
+      "target": "host:H18",
+      "key": "trust:T1"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H18",
+      "key": "fw:23:host:H26->host:H18"
+    },
+    {
+      "edge_type": "TRUST",
+      "trust_id": "T2",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null,
+      "source": "host:H26",
+      "target": "host:H20",
+      "key": "trust:T2"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H26",
+      "target": "host:H20",
+      "key": "fw:24:host:H26->host:H20"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H13",
+      "key": "fw:23:host:H26->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H14",
+      "key": "fw:23:host:H26->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H15",
+      "key": "fw:23:host:H26->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H16",
+      "key": "fw:23:host:H26->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H17",
+      "key": "fw:23:host:H26->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H26",
+      "target": "host:H19",
+      "key": "fw:23:host:H26->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H26",
+      "target": "host:H21",
+      "key": "fw:24:host:H26->host:H21"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H26",
+      "target": "host:H22",
+      "key": "fw:24:host:H26->host:H22"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H07",
+      "key": "fw:25:host:H26->host:H07"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H08",
+      "key": "fw:25:host:H26->host:H08"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H09",
+      "key": "fw:25:host:H26->host:H09"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H10",
+      "key": "fw:25:host:H26->host:H10"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H11",
+      "key": "fw:25:host:H26->host:H11"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H26",
+      "target": "host:H12",
+      "key": "fw:25:host:H26->host:H12"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H26",
+      "target": "host:H23",
+      "key": "fw:26:host:H26->host:H23"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H26",
+      "target": "host:H24",
+      "key": "fw:26:host:H26->host:H24"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H26",
+      "target": "host:H25",
+      "key": "fw:26:host:H26->host:H25"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "host:H27",
+      "target": "service:H27:http",
+      "key": 0
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H13",
+      "key": "fw:23:host:H27->host:H13"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H14",
+      "key": "fw:23:host:H27->host:H14"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H15",
+      "key": "fw:23:host:H27->host:H15"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H16",
+      "key": "fw:23:host:H27->host:H16"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H17",
+      "key": "fw:23:host:H27->host:H17"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H18",
+      "key": "fw:23:host:H27->host:H18"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        443
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "server-lan",
+      "source": "host:H27",
+      "target": "host:H19",
+      "key": "fw:23:host:H27->host:H19"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H27",
+      "target": "host:H20",
+      "key": "fw:24:host:H27->host:H20"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H27",
+      "target": "host:H21",
+      "key": "fw:24:host:H27->host:H21"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "db-zone",
+      "source": "host:H27",
+      "target": "host:H22",
+      "key": "fw:24:host:H27->host:H22"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H07",
+      "key": "fw:25:host:H27->host:H07"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H08",
+      "key": "fw:25:host:H27->host:H08"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H09",
+      "key": "fw:25:host:H27->host:H09"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H10",
+      "key": "fw:25:host:H27->host:H10"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H11",
+      "key": "fw:25:host:H27->host:H11"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "corp-lan",
+      "source": "host:H27",
+      "target": "host:H12",
+      "key": "fw:25:host:H27->host:H12"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H27",
+      "target": "host:H23",
+      "key": "fw:26:host:H27->host:H23"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H27",
+      "target": "host:H24",
+      "key": "fw:26:host:H27->host:H24"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        22
+      ],
+      "src_zone": "mgmt",
+      "dst_zone": "dev-lan",
+      "source": "host:H27",
+      "target": "host:H25",
+      "key": "fw:26:host:H27->host:H25"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F1",
+      "protocol": "HTTPS",
+      "data": "orders",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "external:ext-customer",
+      "target": "host:H01",
+      "key": "flow:F1"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H01",
+      "key": "fw:0:external:ext-customer->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        25,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H03",
+      "key": "fw:1:external:ext-customer->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H04",
+      "key": "fw:2:external:ext-customer->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        53
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H02",
+      "key": "fw:3:external:ext-customer->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        21
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H05",
+      "key": "fw:4:external:ext-customer->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-customer",
+      "target": "host:H06",
+      "key": "fw:5:external:ext-customer->host:H06"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F8",
+      "protocol": "FTP",
+      "data": "partner-files",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "external:ext-partner",
+      "target": "host:H05",
+      "key": "flow:F8"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        21
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H05",
+      "key": "fw:4:external:ext-partner->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H01",
+      "key": "fw:0:external:ext-partner->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        25,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H03",
+      "key": "fw:1:external:ext-partner->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H04",
+      "key": "fw:2:external:ext-partner->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        53
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H02",
+      "key": "fw:3:external:ext-partner->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-partner",
+      "target": "host:H06",
+      "key": "fw:5:external:ext-partner->host:H06"
+    },
+    {
+      "edge_type": "DATA_FLOW",
+      "flow_id": "F9",
+      "protocol": "HTTPS",
+      "data": "vpn-session",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "crosses_zone": true,
+      "crosses_trust_boundary": false,
+      "source": "external:ext-employee",
+      "target": "host:H04",
+      "key": "flow:F9"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H04",
+      "key": "fw:2:external:ext-employee->host:H04"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H01",
+      "key": "fw:0:external:ext-employee->host:H01"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        25,
+        443
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H03",
+      "key": "fw:1:external:ext-employee->host:H03"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        53
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H02",
+      "key": "fw:3:external:ext-employee->host:H02"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        21
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H05",
+      "key": "fw:4:external:ext-employee->host:H05"
+    },
+    {
+      "edge_type": "FIREWALL_ALLOW",
+      "ports": [
+        80
+      ],
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "source": "external:ext-employee",
+      "target": "host:H06",
+      "key": "fw:5:external:ext-employee->host:H06"
+    }
+  ]
+}
