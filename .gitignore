@@ -1,1 +1,9 @@
+# Virtual environments
 .venv/
+venv/
+
+# Python bytecode & test caches
+__pycache__/
+
+# Downloaded MITRE ATT&CK & CAPEC bundles
+data/
