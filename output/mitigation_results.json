@@ -1,0 +1,735 @@
+{
+  "total_catalog_cost": 246700.0,
+  "budget_30": 74010.0,
+  "budget_60": 148020.0,
+  "strategies": {
+    "Baseline (0%)": {
+      "algorithm": "None",
+      "budget_cap": 0.0,
+      "budget_spent": 0,
+      "budget_pct_of_total": 0.0,
+      "selected_ids": [],
+      "solve_ms": 0.0,
+      "total_target_risk": 55.5354,
+      "risk_reduction_pct": 0.0,
+      "surviving_paths": 232024,
+      "paths_broken_pct": 0.0,
+      "per_goal": [
+        {
+          "Scenario": "S1",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 16308,
+          "Target Risk (Max)": 7.3751,
+          "Top Path ID": "AP-1041",
+          "Min Hops": 2,
+          "Enumeration Time (ms)": 265.449
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 11547,
+          "Target Risk (Max)": 10.544,
+          "Top Path ID": "AP-17928",
+          "Min Hops": 2,
+          "Enumeration Time (ms)": 130.869
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 94,
+          "Target Risk (Max)": 2.3124,
+          "Top Path ID": "AP-27871",
+          "Min Hops": 6,
+          "Enumeration Time (ms)": 114.188
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 118319,
+          "Target Risk (Max)": 7.3751,
+          "Top Path ID": "AP-114318",
+          "Min Hops": 2,
+          "Enumeration Time (ms)": 2083.064
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 84900,
+          "Target Risk (Max)": 25.0278,
+          "Top Path ID": "AP-171726",
+          "Min Hops": 1,
+          "Enumeration Time (ms)": 1161.063
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 856,
+          "Target Risk (Max)": 2.901,
+          "Top Path ID": "AP-231169",
+          "Min Hops": 4,
+          "Enumeration Time (ms)": 820.351
+        }
+      ]
+    },
+    "30% Budget \u2014 Greedy": {
+      "algorithm": "Greedy (Max \u0394Risk/Cost)",
+      "budget_cap": 74010.0,
+      "budget_spent": 18500.0,
+      "budget_pct_of_total": 7.5,
+      "selected_ids": [
+        "M07",
+        "M09",
+        "M17"
+      ],
+      "solve_ms": 2246.405,
+      "total_target_risk": 0.0,
+      "risk_reduction_pct": 100.0,
+      "surviving_paths": 0,
+      "paths_broken_pct": 100.0,
+      "per_goal": [
+        {
+          "Scenario": "S1",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.001
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.001
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        }
+      ]
+    },
+    "30% Budget \u2014 Exact Optimal": {
+      "algorithm": "Exact Branch-and-Bound",
+      "budget_cap": 74010.0,
+      "budget_spent": 18500.0,
+      "budget_pct_of_total": 7.5,
+      "selected_ids": [
+        "M07",
+        "M09",
+        "M17"
+      ],
+      "solve_ms": 9015.573,
+      "total_target_risk": 0.0,
+      "risk_reduction_pct": 100.0,
+      "surviving_paths": 0,
+      "paths_broken_pct": 100.0,
+      "per_goal": [
+        {
+          "Scenario": "S1",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        }
+      ]
+    },
+    "60% Budget \u2014 Greedy": {
+      "algorithm": "Greedy (Max \u0394Risk/Cost)",
+      "budget_cap": 148020.0,
+      "budget_spent": 18500.0,
+      "budget_pct_of_total": 7.5,
+      "selected_ids": [
+        "M07",
+        "M09",
+        "M17"
+      ],
+      "solve_ms": 2353.265,
+      "total_target_risk": 0.0,
+      "risk_reduction_pct": 100.0,
+      "surviving_paths": 0,
+      "paths_broken_pct": 100.0,
+      "per_goal": [
+        {
+          "Scenario": "S1",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.001
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        }
+      ]
+    },
+    "60% Budget \u2014 Exact Optimal": {
+      "algorithm": "Exact Branch-and-Bound",
+      "budget_cap": 148020.0,
+      "budget_spent": 18500.0,
+      "budget_pct_of_total": 7.5,
+      "selected_ids": [
+        "M07",
+        "M09",
+        "M17"
+      ],
+      "solve_ms": 33482.602,
+      "total_target_risk": 0.0,
+      "risk_reduction_pct": 100.0,
+      "surviving_paths": 0,
+      "paths_broken_pct": 100.0,
+      "per_goal": [
+        {
+          "Scenario": "S1",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S1",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G1",
+          "Goal Description": "Exfiltrate customer PII",
+          "Target State": "ROOT@H20",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G2",
+          "Goal Description": "Take over the domain",
+          "Target State": "ROOT@H13",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        },
+        {
+          "Scenario": "S2",
+          "Goal ID": "G3",
+          "Goal Description": "Read payroll and ledger",
+          "Target State": "USER@H21",
+          "Path Count": 0,
+          "Target Risk (Max)": 0.0,
+          "Top Path ID": "N/A (Unreachable)",
+          "Min Hops": 0,
+          "Enumeration Time (ms)": 0.0
+        }
+      ]
+    }
+  },
+  "critical_elements": [
+    {
+      "Criticality Rank": 1,
+      "Element ID": "CVE-2020-1472",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H13",
+      "CVSS v3 Base": "10.0",
+      "Paths Broken": 180490,
+      "Share of All Paths (%)": "77.79%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "35.7702"
+    },
+    {
+      "Criticality Rank": 2,
+      "Element ID": "CVE-2021-43798",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H27",
+      "CVSS v3 Base": "7.5",
+      "Paths Broken": 161598,
+      "Share of All Paths (%)": "69.65%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 3,
+      "Element ID": "CVE-2021-22205",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H16",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 138218,
+      "Share of All Paths (%)": "59.57%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 4,
+      "Element ID": "CVE-2019-0708",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H08",
+      "CVSS v3 Base": "8.1",
+      "Paths Broken": 137154,
+      "Share of All Paths (%)": "59.11%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 5,
+      "Element ID": "CVE-2017-5638",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H17",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 136436,
+      "Share of All Paths (%)": "58.80%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 6,
+      "Element ID": "CVE-2017-0144",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H07",
+      "CVSS v3 Base": "8.1",
+      "Paths Broken": 130669,
+      "Share of All Paths (%)": "56.32%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 7,
+      "Element ID": "CVE-2012-2122",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H20",
+      "CVSS v3 Base": "8.1",
+      "Paths Broken": 120355,
+      "Share of All Paths (%)": "51.87%",
+      "Affected (Scenario->Goal) Pairs": 2,
+      "Standalone Risk Reduction": "6.8793"
+    },
+    {
+      "Criticality Rank": 8,
+      "Element ID": "CVE-2021-34527",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H10",
+      "CVSS v3 Base": "8.8",
+      "Paths Broken": 114697,
+      "Share of All Paths (%)": "49.43%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 9,
+      "Element ID": "CVE-2022-26134",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H15",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 112299,
+      "Share of All Paths (%)": "48.40%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 10,
+      "Element ID": "CVE-2017-7494",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H14",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 109814,
+      "Share of All Paths (%)": "47.33%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 11,
+      "Element ID": "MC2",
+      "Type": "Misconfiguration",
+      "Target Host(s)": "H26",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 86423,
+      "Share of All Paths (%)": "37.25%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.2578"
+    },
+    {
+      "Criticality Rank": 12,
+      "Element ID": "CVE-2021-44228",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H19",
+      "CVSS v3 Base": "10.0",
+      "Paths Broken": 80681,
+      "Share of All Paths (%)": "34.77%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 13,
+      "Element ID": "CVE-2018-15473",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H26",
+      "CVSS v3 Base": "5.3",
+      "Paths Broken": 70419,
+      "Share of All Paths (%)": "30.35%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 14,
+      "Element ID": "CVE-2019-11510",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H04",
+      "CVSS v3 Base": "10.0",
+      "Paths Broken": 60066,
+      "Share of All Paths (%)": "25.89%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 15,
+      "Element ID": "CVE-2021-41773",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H01",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 25349,
+      "Share of All Paths (%)": "10.93%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "3.2763"
+    },
+    {
+      "Criticality Rank": 16,
+      "Element ID": "T4",
+      "Type": "Trust Link",
+      "Target Host(s)": "H17",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 23487,
+      "Share of All Paths (%)": "10.12%",
+      "Affected (Scenario->Goal) Pairs": 5,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 17,
+      "Element ID": "T1",
+      "Type": "Trust Link",
+      "Target Host(s)": "H18",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 20498,
+      "Share of All Paths (%)": "8.83%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "5.2134"
+    },
+    {
+      "Criticality Rank": 18,
+      "Element ID": "CVE-2021-26855",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H03",
+      "CVSS v3 Base": "9.1",
+      "Paths Broken": 15206,
+      "Share of All Paths (%)": "6.55%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "4.0379"
+    },
+    {
+      "Criticality Rank": 19,
+      "Element ID": "T8",
+      "Type": "Trust Link",
+      "Target Host(s)": "H26",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 14648,
+      "Share of All Paths (%)": "6.31%",
+      "Affected (Scenario->Goal) Pairs": 4,
+      "Standalone Risk Reduction": "0.1984"
+    },
+    {
+      "Criticality Rank": 20,
+      "Element ID": "CVE-2016-5195",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H20",
+      "CVSS v3 Base": "7.8",
+      "Paths Broken": 14272,
+      "Share of All Paths (%)": "6.15%",
+      "Affected (Scenario->Goal) Pairs": 2,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 21,
+      "Element ID": "T9",
+      "Type": "Trust Link",
+      "Target Host(s)": "H20",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 9589,
+      "Share of All Paths (%)": "4.13%",
+      "Affected (Scenario->Goal) Pairs": 2,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 22,
+      "Element ID": "T7",
+      "Type": "Trust Link",
+      "Target Host(s)": "H14",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 6585,
+      "Share of All Paths (%)": "2.84%",
+      "Affected (Scenario->Goal) Pairs": 4,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 23,
+      "Element ID": "T2",
+      "Type": "Trust Link",
+      "Target Host(s)": "H20",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 4683,
+      "Share of All Paths (%)": "2.02%",
+      "Affected (Scenario->Goal) Pairs": 2,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 24,
+      "Element ID": "CVE-2022-0847",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H18",
+      "CVSS v3 Base": "7.8",
+      "Paths Broken": 4403,
+      "Share of All Paths (%)": "1.90%",
+      "Affected (Scenario->Goal) Pairs": 6,
+      "Standalone Risk Reduction": "5.2134"
+    },
+    {
+      "Criticality Rank": 25,
+      "Element ID": "T3",
+      "Type": "Trust Link",
+      "Target Host(s)": "H21",
+      "CVSS v3 Base": "N/A (Trust/Config)",
+      "Paths Broken": 1158,
+      "Share of All Paths (%)": "0.50%",
+      "Affected (Scenario->Goal) Pairs": 4,
+      "Standalone Risk Reduction": "5.2134"
+    },
+    {
+      "Criticality Rank": 26,
+      "Element ID": "CVE-2021-4034",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "H21",
+      "CVSS v3 Base": "7.8",
+      "Paths Broken": 32,
+      "Share of All Paths (%)": "0.01%",
+      "Affected (Scenario->Goal) Pairs": 2,
+      "Standalone Risk Reduction": "0.0000"
+    },
+    {
+      "Criticality Rank": 27,
+      "Element ID": "CVE-2011-2523",
+      "Type": "CVE Vulnerability",
+      "Target Host(s)": "Unused/Pruned",
+      "CVSS v3 Base": "9.8",
+      "Paths Broken": 0,
+      "Share of All Paths (%)": "0.00%",
+      "Affected (Scenario->Goal) Pairs": 0,
+      "Standalone Risk Reduction": "0.0000"
+    }
+  ],
+  "residual_stride": [
+    {
+      "STRIDE Category": "Unknown",
+      "Total Task 2 Threats": 459,
+      "Covered by 60% Portfolio": 8,
+      "Residual Uncovered Threats": 451,
+      "Coverage Rate (%)": "1.7%",
+      "Uncovered Breakdown": "80 CVE-backed; 371 architectural",
+      "Proposed Treatment": "REDUCE",
+      "Actionable Governance Control": "Apply compensating architectural security controls.",
+      "Sample Uncovered Elements": "; "
+    }
+  ]
+}

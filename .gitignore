@@ -7,3 +7,8 @@ __pycache__/
 
 # Downloaded MITRE ATT&CK & CAPEC bundles
 data/
+
+# Large files
+output/attack_graph.json
+output/attack_paths.csv
+output/attack_paths.md
